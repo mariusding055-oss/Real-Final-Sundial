@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blink — NewFontVF</title>
+<meta name="claude:search" content="An interactive type specimen for a pixel variable font lit by a draggable pixel sun: every letter's shadow grows with its distance from the sun. Three looping pages: a sundial whose centre casts a pixel shadow and whose sun can orbit, a playground framed by A–Z keys that fill it with one letter, and a page that shows one huge letter or number. Cream and black, playful and minimal.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+
+<main>
+  <div class="display" id="display" aria-live="polite" aria-label="Letter canvas">
+    <svg id="dial" aria-hidden="true"></svg>
+    <svg id="big" aria-hidden="true"></svg>
+    <div class="eye" id="sun" tabindex="0" role="slider"
+         aria-label="Sun, the light source. Arrow keys move it. Letters farther from the sun cast longer shadows; up and down change Shadow Tilt.">
+      <div class="eye-inner" id="eyeInner">
+        <svg viewBox="0 0 13 13" aria-hidden="true" shape-rendering="crispEdges">
+          <g class="ray" style="--dx:0px;--dy:-1px" fill="#000"><rect x="6" y="0" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/></g>
+          <g class="ray" style="--dx:0px;--dy:1px" fill="#000"><rect x="6" y="11" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/></g>
+          <g class="ray" style="--dx:-1px;--dy:0px" fill="#000"><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/></g>
+          <g class="ray" style="--dx:1px;--dy:0px" fill="#000"><rect x="11" y="6" width="1" height="1"/><rect x="12" y="6" width="1" height="1"/></g>
+          <g class="ray diag" style="--dx:-1px;--dy:-1px" fill="#000"><rect x="1" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/></g>
+          <g class="ray diag" style="--dx:1px;--dy:-1px" fill="#000"><rect x="11" y="1" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/></g>
+          <g class="ray diag" style="--dx:-1px;--dy:1px" fill="#000"><rect x="2" y="10" width="1" height="1"/><rect x="1" y="11" width="1" height="1"/></g>
+          <g class="ray diag" style="--dx:1px;--dy:1px" fill="#000"><rect x="10" y="10" width="1" height="1"/><rect x="11" y="11" width="1" height="1"/></g>
+          <g class="core"><rect x="4" y="3" width="1" height="1" fill="#000"/><rect x="5" y="3" width="1" height="1" fill="#000"/><rect x="6" y="3" width="1" height="1" fill="#000"/><rect x="7" y="3" width="1" height="1" fill="#000"/><rect x="8" y="3" width="1" height="1" fill="#000"/><rect x="4" y="9" width="1" height="1" fill="#000"/><rect x="5" y="9" width="1" height="1" fill="#000"/><rect x="6" y="9" width="1" height="1" fill="#000"/><rect x="7" y="9" width="1" height="1" fill="#000"/><rect x="8" y="9" width="1" height="1" fill="#000"/><rect x="3" y="4" width="1" height="1" fill="#000"/><rect x="3" y="5" width="1" height="1" fill="#000"/><rect x="3" y="6" width="1" height="1" fill="#000"/><rect x="3" y="7" width="1" height="1" fill="#000"/><rect x="3" y="8" width="1" height="1" fill="#000"/><rect x="9" y="4" width="1" height="1" fill="#000"/><rect x="9" y="5" width="1" height="1" fill="#000"/><rect x="9" y="6" width="1" height="1" fill="#000"/><rect x="9" y="7" width="1" height="1" fill="#000"/><rect x="9" y="8" width="1" height="1" fill="#000"/><rect x="4" y="4" width="1" height="1" fill="#f6f1e4"/><rect x="5" y="4" width="1" height="1" fill="#f6f1e4"/><rect x="6" y="4" width="1" height="1" fill="#f6f1e4"/><rect x="7" y="4" width="1" height="1" fill="#f6f1e4"/><rect x="8" y="4" width="1" height="1" fill="#000"/><rect x="4" y="5" width="1" height="1" fill="#f6f1e4"/><rect x="5" y="5" width="1" height="1" fill="#f6f1e4"/><rect x="6" y="5" width="1" height="1" fill="#f6f1e4"/><rect x="7" y="5" width="1" height="1" fill="#f6f1e4"/><rect x="8" y="5" width="1" height="1" fill="#000"/><rect x="4" y="6" width="1" height="1" fill="#f6f1e4"/><rect x="5" y="6" width="1" height="1" fill="#f6f1e4"/><rect x="6" y="6" width="1" height="1" fill="#f6f1e4"/><rect x="7" y="6" width="1" height="1" fill="#f6f1e4"/><rect x="8" y="6" width="1" height="1" fill="#000"/><rect x="4" y="7" width="1" height="1" fill="#f6f1e4"/><rect x="5" y="7" width="1" height="1" fill="#f6f1e4"/><rect x="6" y="7" width="1" height="1" fill="#f6f1e4"/><rect x="7" y="7" width="1" height="1" fill="#f6f1e4"/><rect x="8" y="7" width="1" height="1" fill="#000"/><rect x="4" y="8" width="1" height="1" fill="#f6f1e4"/><rect x="5" y="8" width="1" height="1" fill="#f6f1e4"/><rect x="6" y="8" width="1" height="1" fill="#f6f1e4"/><rect x="7" y="8" width="1" height="1" fill="#f6f1e4"/><rect x="8" y="8" width="1" height="1" fill="#000"/></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</main>
+
+<nav class="strip" id="strip" aria-label="Letters">
+  <button id="switch" class="key" type="button" aria-label="Switch: fill the canvas with a random new letter" data-pix="
+    ..#####..|.##...##.|.##...##.|......##.|....###..|...##....|...##....|.........|...##...."></button>
+  <button id="clear" class="key" type="button" aria-label="Clear the canvas" data-pix="
+    ##.....##|###...###|.###.###.|..#####..|...###...|..#####..|.###.###.|###...###|##.....##"></button>
+  <button id="home" class="key" type="button" aria-label="Previous page: the sundial home page" data-pix="
+    ....#....|...##....|..###....|.########|#########|.########|..###....|...##....|....#...."></button>
+  <button id="next" class="key" type="button" aria-label="Next page: page three" data-pix="
+    ....#....|....##...|....###..|########.|#########|########.|....###..|....##...|....#...."></button>
+</nav>
+
+<nav class="strip" id="strip3" aria-label="Letters and numbers">
+<button id="p3home" class="key" type="button" aria-label="Previous page: the playground" data-pix="
+  ....#....|...##....|..###....|.########|#########|.########|..###....|...##....|....#...."></button>
+<button id="p3next" class="key" type="button" aria-label="Next page: the sundial home page" data-pix="
+  ....#....|....##...|....###..|########.|#########|########.|....###..|....##...|....#...."></button>
+</nav>
+<button id="homeprev" class="key side-l" type="button" aria-label="Previous page: page three" data-pix="
+  ....#....|...##....|..###....|.########|#########|.########|..###....|...##....|....#...."></button>
+<button id="back" class="key side-r" type="button" aria-label="Next page: the playground" data-pix="
+  ....#....|....##...|....###..|########.|#########|########.|....###..|....##...|....#...."></button>
+
+<script src="script.js"></script>
+</body>
+</html>

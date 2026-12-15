@@ -1,0 +1,98 @@
+@font-face {
+  font-family: "NewFontVF";
+  src: url("NewFontVF.woff") format("woff");
+  font-display: block;
+}
+:root { --cream:#f6f1e4; --ink:#1d1a16; --ew:104px; --eh:104px; }
+* { box-sizing:border-box; margin:0; }
+html,body { height:100%; }
+body {
+  background:var(--cream); color:var(--ink);
+  font-family:Helvetica,"Helvetica Neue",Arial,sans-serif;
+  display:grid; grid-template-rows:1fr; min-height:100vh; overflow-x:hidden;
+  --k:46px; --fp:calc(var(--k) + 26px); padding:var(--fp);
+}
+#dial { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; display:none; overflow:visible; }
+body.home #dial { display:block; }
+body.home .display { overflow:visible; }
+#dial .plate { fill:none; stroke:var(--ink); stroke-width:1; }
+#dial .num rect { fill:var(--cream); stroke:var(--ink); }
+#dial .num path { fill:var(--ink); }
+#dial .orbit { fill:none; stroke:var(--ink); stroke-width:1; stroke-dasharray:3 6; opacity:0; transition:opacity .2s; }
+#dial .orbit.on { opacity:.6; }
+#dial .point, #dial .shadow { fill:var(--ink); }
+.key.side-l, .key.side-r { position:fixed; top:calc(50% - var(--k) / 2); z-index:2000000; background:var(--cream); display:none; }
+.side-l { left:12px; } .side-r { right:12px; }
+.side-l:hover, .side-r:hover { background:var(--ink); }
+body.home #back.key, body.home #homeprev.key { display:grid; }
+body.home .strip, body.p3 .strip { display:none; }
+#strip3 { display:none; }
+body.p3 #strip3 { display:block; }
+#big { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
+#big rect { fill:var(--cream); stroke:var(--ink); }
+#big path { fill:var(--ink); }
+@media (max-width:760px) { .side-l { left:8px; } .side-r { right:8px; } }
+.key svg { width:46%; height:46%; display:block; pointer-events:none; }
+.key:active svg { scale:.82; }
+.key:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+
+main { display:grid; place-items:center; padding:0; min-height:0; }
+.display {
+  position:relative; --wg:100; --wd:100;
+  --W:calc(100vw - var(--fp)*2 - 16px); --H:calc(100vh - var(--fp)*2 - 16px);
+  width:var(--W); height:var(--H);
+  overflow:hidden; touch-action:none; user-select:none;
+}
+.item { position:absolute; left:0; top:0; width:0; height:0; cursor:grab; }
+.item.drag { cursor:grabbing; }
+.g {
+  position:absolute; display:block; width:max-content;
+  font-family:"NewFontVF",sans-serif; line-height:1; height:1.4em;
+  font-variation-settings:"wght" var(--wg),"wdth" var(--wd);
+  transform-origin:center; white-space:nowrap;
+}
+
+.eye {
+  position:absolute; left:0; top:0; z-index:1000000;
+  width:var(--ew); height:var(--eh);
+  cursor:grab; display:grid; place-items:center;
+}
+.eye:active { cursor:grabbing; }
+.eye:focus-visible { outline:2px solid var(--ink); outline-offset:4px; }
+.eye-inner { width:100%; height:100%; transform-origin:center; }
+.eye svg { width:100%; height:100%; object-fit:contain; display:block; pointer-events:none; }
+.eye svg { overflow:visible; }
+.ray { animation:radiate 1.6s steps(1,end) infinite; }
+.ray.diag { animation-delay:.8s; }
+@keyframes radiate {
+  0%   { transform:translate(0,0); opacity:1; }
+  25%  { transform:translate(var(--dx),var(--dy)); opacity:1; }
+  50%  { transform:translate(calc(var(--dx)*2),calc(var(--dy)*2)); opacity:.55; }
+  75%  { transform:translate(calc(var(--dx)*3),calc(var(--dy)*3)); opacity:0; }
+  100% { transform:translate(0,0); opacity:0; }
+}
+@media (prefers-reduced-motion:reduce) { .ray { animation:none; } }
+
+.strip { position:fixed; inset:0; pointer-events:none; z-index:2000000; }
+.strip .key { position:absolute; left:0; top:0; pointer-events:auto; background:var(--cream); }
+.strip .key:hover { background:var(--ink); }
+.key {
+  width:46px; height:46px; border-radius:50%;
+  border:1px solid var(--ink); background:none; color:var(--ink);
+  display:grid; place-items:center; cursor:pointer; padding:0;
+}
+.key span {
+  display:block; font:24px/1 "NewFontVF",sans-serif; height:1em;
+  font-variation-settings:"wght" 0,"wdth" 0;
+  transform:translateY(-.21em);
+}
+.key:hover { background:var(--ink); color:var(--cream); }
+.key:active span { scale:.82; }
+
+@media (max-width:760px) {
+  :root { --ew:72px; --eh:72px; }
+  body { --k:38px; --fp:calc(var(--k) + 18px); }
+  .display { --W:calc(100vw - var(--fp)*2); }
+  .key { width:38px; height:38px; }
+  .key span { font-size:17px; }
+}
